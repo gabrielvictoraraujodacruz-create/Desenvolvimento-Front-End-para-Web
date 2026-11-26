@@ -1,6 +1,6 @@
 # Aulão de HTML com IA (03/10/2026)
 
-Aula com o professor Eliel Cruz sobre como usar IA pra criar e turbinar sites. As anotações da aula estão no arquivo [`Aulao_imersao_IA_Html`](../Aulao_imersao_IA_Html).
+Aula com o professor Eliel Cruz sobre como usar IA pra criar e turbinar sites. Nesta pasta ficam as anotações da aula ([`Aulao_imersao_IA_Html`](Aulao_imersao_IA_Html)), o código do site ([`sabor-e-casa/`](sabor-e-casa)) e os prints ([`imagens/`](imagens)).
 
 ## O projeto: Sabor & Casa 🍰
 
@@ -73,6 +73,6 @@ Esse site é só um **projeto de estudo** e não está publicado. Eu **não fiz 
 - conferir as bibliotecas instaladas e manter tudo atualizado
 - configurar HTTPS e backup do banco
 
-O código do site não está neste repositório, aqui ficam só a apresentação e as imagens.
+O código está na pasta [`sabor-e-casa/`](sabor-e-casa), sem o `.env` (senhas) e sem as pastas `vendor` e `node_modules`. Para rodar: copiar `.env.example` para `.env`, `composer install`, `npm install`, `php artisan key:generate`, `php artisan migrate --seed` e `php artisan serve` (precisa de PHP 8.3+ e MySQL).
 
 Resumindo: vibe coding acelera muito, mas não substitui saber o que o código está fazendo. A responsabilidade continua sendo de quem publica.

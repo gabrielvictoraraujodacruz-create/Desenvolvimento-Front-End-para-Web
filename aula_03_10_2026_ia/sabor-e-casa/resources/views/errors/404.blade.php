@@ -1,0 +1,1 @@
+@include('errors.layout', ['code' => 404, 'title' => 'Página não encontrada', 'message' => 'A receita ou página que você procura não existe mais ou mudou de endereço. Que tal procurar outra delícia?'])

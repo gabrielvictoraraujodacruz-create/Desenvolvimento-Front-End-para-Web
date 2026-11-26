@@ -1,0 +1,293 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/playfair-display';
+@import '@fontsource-variable/playfair-display/wght-italic.css';
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../../app/**/*.php';
+
+/*
+|--------------------------------------------------------------------------
+| Design tokens — Sabor & Casa
+|--------------------------------------------------------------------------
+| Toda a paleta vive aqui. Para trocar a identidade visual, altere apenas
+| estas variáveis: os utilitários do Tailwind (bg-brand, text-muted, etc.)
+| e os componentes abaixo são derivados delas.
+*/
+@theme {
+    --color-canvas: #faf8f4;
+    --color-surface: #f3eee7;
+    --color-surface-strong: #ebe3d9;
+    --color-ink: #24221f;
+    --color-muted: #716d66;
+    --color-brand: #7a4e2d;
+    --color-brand-dark: #5e3b21;
+    --color-brand-soft: #f1e7de;
+    --color-accent: #c89b63;
+    --color-accent-soft: #f5ecdf;
+    --color-white: #ffffff;
+    --color-line: #e8e1d8;
+    --color-success: #3f6b4c;
+    --color-success-soft: #e7f0e9;
+    --color-danger: #a33a2c;
+    --color-danger-soft: #f8e6e3;
+
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-serif: 'Playfair Display Variable', Georgia, 'Times New Roman', serif;
+
+    --radius-card: 1rem;
+
+    --shadow-soft: 0 1px 2px rgb(36 34 31 / 0.04), 0 8px 24px -12px rgb(36 34 31 / 0.08);
+    --shadow-float: 0 16px 40px -12px rgb(36 34 31 / 0.14);
+
+    --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --animate-fade-in: fade-in 0.4s var(--ease-out-soft) both;
+    --animate-pop: pop 0.35s var(--ease-out-soft);
+
+    @keyframes fade-in {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: none; }
+    }
+
+    @keyframes pop {
+        0% { transform: scale(1); }
+        40% { transform: scale(1.25); }
+        100% { transform: scale(1); }
+    }
+}
+
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+        scroll-padding-top: 6rem;
+    }
+
+    /* Nenhum elemento pode alargar a página além da janela (sem rolagem lateral). */
+    html,
+    body {
+        overflow-x: clip;
+        max-width: 100%;
+    }
+
+    body {
+        @apply bg-canvas text-ink font-sans antialiased;
+        font-feature-settings: 'cv11', 'ss01';
+        text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, h3, h4 {
+        @apply font-serif text-ink;
+        text-wrap: balance;
+        letter-spacing: -0.012em;
+    }
+
+    p {
+        text-wrap: pretty;
+    }
+
+    ::selection {
+        @apply bg-accent-soft text-ink;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-brand);
+        outline-offset: 3px;
+        border-radius: 4px;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    img {
+        @apply bg-surface;
+    }
+}
+
+@layer components {
+    .container-page {
+        @apply mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-12;
+    }
+
+    .eyebrow {
+        @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-brand;
+    }
+
+    .section-title {
+        @apply font-serif text-[1.75rem] leading-tight sm:text-4xl;
+    }
+
+    .btn {
+        @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold tracking-wide transition duration-200 select-none disabled:cursor-not-allowed disabled:opacity-60 active:scale-[0.98];
+    }
+
+    .btn-primary {
+        @apply bg-brand text-white hover:bg-brand-dark;
+    }
+
+    .btn-secondary {
+        @apply border border-ink/80 bg-transparent text-ink hover:bg-surface;
+    }
+
+    .btn-ghost {
+        @apply border border-line bg-white text-ink hover:border-ink/30 hover:bg-surface;
+    }
+
+    .btn-danger {
+        @apply bg-danger text-white hover:brightness-95;
+    }
+
+    .btn-sm {
+        @apply min-h-9 px-4 text-xs;
+    }
+
+    .icon-btn {
+        @apply inline-flex size-11 items-center justify-center rounded-full text-ink transition hover:bg-surface;
+    }
+
+    .card {
+        @apply rounded-2xl border border-line bg-white;
+    }
+
+    .chip {
+        @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-4 py-2 text-[13px] font-medium text-ink transition hover:border-ink/30;
+    }
+
+    .chip-active {
+        @apply border-brand bg-brand text-white hover:border-brand;
+    }
+
+    .badge {
+        @apply inline-flex items-center gap-1 rounded-full bg-surface px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink/80;
+    }
+
+    .label {
+        @apply mb-1.5 block text-sm font-medium text-ink;
+    }
+
+    .input {
+        @apply block w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] text-ink placeholder:text-muted/80 transition focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10 aria-[invalid=true]:border-danger;
+    }
+
+    .input-error {
+        @apply mt-1.5 text-sm text-danger;
+    }
+
+    .hairline {
+        @apply border-t border-line;
+    }
+
+    .link {
+        @apply font-medium text-brand underline decoration-accent/60 underline-offset-4 transition hover:decoration-brand;
+    }
+
+    .prose-recipe {
+        @apply text-[17px] leading-[1.75] text-ink/90;
+    }
+
+    .prose-recipe p + p {
+        @apply mt-4;
+    }
+
+    .print-only {
+        display: none;
+    }
+
+    .skeleton {
+        @apply animate-pulse rounded-lg bg-surface-strong/70;
+    }
+}
+
+@utility scrollbar-none {
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@utility glass {
+    background-color: rgb(250 248 244 / 0.86);
+    backdrop-filter: saturate(1.4) blur(12px);
+}
+
+@utility safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Movimento reduzido: desliga animações e transições não essenciais */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
+| Impressão de receitas
+|--------------------------------------------------------------------------
+*/
+@media print {
+    @page {
+        margin: 16mm 14mm;
+    }
+
+    html,
+    body {
+        background: #fff !important;
+        color: #000 !important;
+        font-size: 11pt;
+    }
+
+    .print-hidden,
+    header[role='banner'],
+    footer[role='contentinfo'],
+    nav,
+    button,
+    [data-print-hidden] {
+        display: none !important;
+    }
+
+    .print-only {
+        display: block !important;
+    }
+
+    a {
+        color: inherit !important;
+        text-decoration: none !important;
+    }
+
+    main {
+        padding: 0 !important;
+    }
+
+    .print-image {
+        max-height: 70mm !important;
+        width: 100% !important;
+        object-fit: cover;
+        border-radius: 0 !important;
+    }
+
+    .print-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1.6fr !important;
+        gap: 10mm !important;
+    }
+
+    .print-avoid-break {
+        break-inside: avoid;
+    }
+
+    * {
+        box-shadow: none !important;
+        animation: none !important;
+    }
+}
